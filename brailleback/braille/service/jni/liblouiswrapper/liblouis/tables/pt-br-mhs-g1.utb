@@ -43,6 +43,16 @@
 # Author: Michel Henrique
 # Description: Tabela adaptada e facilitada para o uso de digitação nos teclados Braille
 #+locale: pt-BR
+# Versao 2.0.3 (2026-12-05), a partir da 2.0.2:
+#  - numericmodechars , . : /  (1,5  3,14  1.000  12:30  1/2 voltam certos na digitacao)
+#  - tirado begnum ( 126  ("(1)" virava "e1)", pois 126 = e com circunflexo)
+#  - tirados emphclass/begemph/endemph (os pontos 35 viravam inicio de enfase e o asterisco sumia)
+#  - tiradas as linhas so para o compilador (U+0080, a e e com ogonek)
+# Versao 2.0.4 (2026-12-05), a partir da 2.0.3:
+#  - midnum - 36 (era 36-3456: o liblouis ja poe o sinal de numero depois do hifen e ficava duplo; CPF 234556778-55 e datas 2026-12-05 voltavam com ee)
+# Versao 2.0.5 (2026-12-05), a partir da 2.0.4:
+#  - midendnumericmodechars - : depois de um numero, o hifen mantem o modo numero na digitacao (telefone 3213-3214 e CPF sem o # depois do hifen)
+#  - noback match %# - %# 36-3456 : na traducao para braille o sinal de numero continua sendo repetido depois do hifen entre numeros (so a volta ficou mais solta)
 space \x00a0 a
 include spaces.uti
 include text_nabcc.dis
@@ -83,7 +93,6 @@ punctuation { 5-123		left curly bracket			x007B
 sign | 456						vertical line						x007C
 punctuation } 456-2		right curly bracket			x007D
 sign ~ 5						tilde										x007E
-sign \x0080 3456-15-136-1235-135										x0080
 sign ¢ 3456-4-14						cent sign																	x00A2
 sign £ 3456-4-123					pound sign																x00A3
 sign ¤ 3456-45-15					currency sign															x00A4
@@ -128,8 +137,6 @@ lowercase \x00F1 12456			n with tilde
 math ÷ 3456-256			division sign															x00F7
 math × 3456-236			multiplication sign												x00D7
 # this is for compiler
-lowercase \x0105 6			# a with ogonek
-lowercase \x0119 3456		# the letter e with ogonek
 punctuation	\x2010 36						# 8208			hyphen
 punctuation	\x2011 36						# 8209			non-breaking hyphen
 punctuation	\x2012 36												figure dash
@@ -172,34 +179,25 @@ base uppercase Ö ö	O with diaeresis				x00D6 / 00F6
 base uppercase \x00DA \x00FA	u with acute
 base uppercase \x00DC \x00FC	u with diaeresis
 base uppercase \x00D1 \x00F1	n with tilde
-base uppercase \x0104 \x0105	# a with ogonek
-base uppercase \x0118 \x0119	# the letter e with ogonek
 #-------------- end defintions ------------------------------------------
 capsletter 46
 # capsword 46-46-136			# uncomment if you don't want capitalization
 begcapsword 46-46
-emphclass italic
-emphclass underline
-emphclass bold
-begemph italic 35
-begemph bold 35
-begemph underline 35
-endemph italic 35
-endemph bold 35
-endemph underline 35
 begcomp 5-2
 endcomp 5-2
-begnum ( 126
 endnum ) 6-345
 begnum [ 12356-3
 endnum ] 6-23456
 endnum \x00AA 1
 endnum \x00BA 3-135
 numsign 3456
+numericmodechars ,.:/
+midendnumericmodechars -
+noback match %# - %# 36-3456
 midnum , 2
 midnum . 3
 midnum + 235-3456
-midnum - 36-3456
+midnum - 36
 midnum / 6-2
 midnum : 25
 endnum # 56-3456
