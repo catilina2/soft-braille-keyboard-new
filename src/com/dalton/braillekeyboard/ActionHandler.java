@@ -386,6 +386,9 @@ public class ActionHandler {
         case READ_ALL: message = getInput(Granularity.ALL); considerPassword = true; break;
         case SPACE: if (fastDoubleSwipe && handleDoubleSpace(context)) break; typeCharacter(context, (int) ' ', " "); break;
         case NEWLINE: typeCharacter(context, KeyEvent.KEYCODE_ENTER, context.getString(R.string.newline)); break;
+        case SEND_ACTION: message = fieldAction(context, KeyboardListener.FIELD_ACTION_SEND); break;
+        case NEXT_FORM_FIELD: message = fieldAction(context, KeyboardListener.FIELD_ACTION_NEXT); break;
+        case PREVIOUS_FORM_FIELD: message = fieldAction(context, KeyboardListener.FIELD_ACTION_PREVIOUS); break;
         case VOICE_INPUT: doVoiceInput(context, fastDoubleSwipe); break;
         case TOGGLE_PRIVACY:
             boolean priv = Options.switchBooleanPreference(context, R.string.pref_privacy_key, Boolean.parseBoolean(context.getString(R.string.pref_privacy_default)));
@@ -479,6 +482,7 @@ public class ActionHandler {
                 soundType = SOUND_TYPE_SPACE;
                 break;
             case NEWLINE:
+            case SEND_ACTION:
                 soundType = SOUND_TYPE_ENTER;
                 break;
             case BACKSPACE_CHAR:
@@ -607,6 +611,21 @@ public class ActionHandler {
             else { callback.onText("%s", context.getString(R.string.nothing_to_delete), false); return true; }
         }
         return false;
+    }
+
+    /** Runs a field action (send/search, next field, previous field) and returns the sentence to speak. */
+    private String fieldAction(Context context, int kind) {
+        listener.checkAndExpandAbbreviation(KeyboardListener.EXPANSION_TYPE_SPACE);
+        listener.finishComposingText();
+        switch (listener.performFieldAction(kind)) {
+            case android.view.inputmethod.EditorInfo.IME_ACTION_SEND: return context.getString(R.string.field_action_send);
+            case android.view.inputmethod.EditorInfo.IME_ACTION_GO: return context.getString(R.string.field_action_go);
+            case android.view.inputmethod.EditorInfo.IME_ACTION_SEARCH: return context.getString(R.string.field_action_search);
+            case android.view.inputmethod.EditorInfo.IME_ACTION_DONE: return context.getString(R.string.field_action_done);
+            case android.view.inputmethod.EditorInfo.IME_ACTION_NEXT: return context.getString(R.string.field_action_next);
+            case android.view.inputmethod.EditorInfo.IME_ACTION_PREVIOUS: return context.getString(R.string.field_action_previous);
+            default: return context.getString(R.string.field_action_failed);
+        }
     }
 
     private void typeCharacter(Context context, int code, String charName) {

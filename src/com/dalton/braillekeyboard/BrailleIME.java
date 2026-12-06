@@ -66,6 +66,8 @@ public class BrailleIME extends InputMethodService implements KeyboardListener {
     private int mark = -1;
     private boolean predictionOn;
     private boolean selectAll = false;
+    private int mImeOptions = 0;
+    private String mPackageName = null;
     private boolean mIsFinishing = false;
 
     private final View.OnLayoutChangeListener mLayoutChangeListener = new View.OnLayoutChangeListener() {
@@ -152,6 +154,8 @@ public class BrailleIME extends InputMethodService implements KeyboardListener {
     @Override
     public void onStartInputView(EditorInfo info, boolean restarting) {
         super.onStartInputView(info, restarting);
+        mImeOptions = info != null ? info.imeOptions : 0;
+        mPackageName = info != null ? info.packageName : null;
         mIsFinishing = false;
         if (!restarting && brailleView != null) {
             brailleView.onInitialiseForInput(this, this);
@@ -402,6 +406,34 @@ public class BrailleIME extends InputMethodService implements KeyboardListener {
         finishComposingText();
         updateShiftState(); text = capitalise(text.subSequence(0, text.length())).toString();
         ic.commitText(text, newCursorPosition);
+    }
+
+    /** Messaging apps whose message field declares "Done" but still send when they receive the "Send" action. */
+    private static final String[] MESSAGING_APPS = {
+        "org.telegram.messenger", "org.telegram.BifToGram", "ir.blindgram.messenger", "tw.nekomimi.nekogram",
+        "com.fmwhatsapp", "com.facebook.orca", "com.telegram.plus", "com.google.android.apps.messaging",
+        "com.samsung.android.messaging", "com.whatsapp.w4b", "com.whatsapp", "com.google.android.apps.bard" };
+    private static boolean isMessagingApp(String pkg) {
+        if (pkg == null) return false;
+        for (String p : MESSAGING_APPS) if (p.equals(pkg)) return true;
+        return false;
+    }
+
+    @Override public int performFieldAction(int kind) {
+        InputConnection ic = getCurrentInputConnection(); if (ic == null) return -1;
+        if (selectAll) { toggleMark(); selectAll = false; }
+        finishComposingText();
+        int id;
+        if (kind == FIELD_ACTION_NEXT) id = EditorInfo.IME_ACTION_NEXT;
+        else if (kind == FIELD_ACTION_PREVIOUS) id = EditorInfo.IME_ACTION_PREVIOUS;
+        else {
+            id = mImeOptions & EditorInfo.IME_MASK_ACTION;
+            if (id != EditorInfo.IME_ACTION_SEND && id != EditorInfo.IME_ACTION_GO
+                    && id != EditorInfo.IME_ACTION_SEARCH && id != EditorInfo.IME_ACTION_DONE) id = EditorInfo.IME_ACTION_SEND;
+            // In messaging apps "Done" would only close the keyboard, but they send on "Send".
+            if (id == EditorInfo.IME_ACTION_DONE && isMessagingApp(mPackageName)) id = EditorInfo.IME_ACTION_SEND;
+        }
+        return ic.performEditorAction(id) ? id : -1;
     }
 
     @Override public void closeKeyboard() { if (brailleView != null) { brailleView.setVisibility(View.GONE); brailleView.sendAccessibilityEvent(android.view.accessibility.AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED); } requestHideSelf(0); }
