@@ -284,6 +284,20 @@ public interface KeyboardListener {
      * Close the keyboard.
      */
     void closeKeyboard();
+
+    /** Kinds of field action for {@link #performFieldAction(int)}. */
+    int FIELD_ACTION_SEND = 0;
+    int FIELD_ACTION_NEXT = 1;
+    int FIELD_ACTION_PREVIOUS = 2;
+
+    /**
+     * Asks the focused field to run an editor action: its own send/go/search/done (send when the field declares none),
+     * or the move to the next or previous form field.
+     *
+     * @param kind One of the FIELD_ACTION_* constants.
+     * @return The EditorInfo.IME_ACTION_* that was delivered, or -1 when it could not be delivered.
+     */
+    int performFieldAction(int kind);
     
     /**
      * Translates the Braille dots to text without committing it to the input connection.

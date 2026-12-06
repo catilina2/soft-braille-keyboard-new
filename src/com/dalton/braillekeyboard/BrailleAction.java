@@ -32,6 +32,9 @@ public enum BrailleAction {
     // Insertion
     SPACE(R.string.action_space),
     NEWLINE(R.string.action_newline),
+    SEND_ACTION(R.string.action_send_action),
+    NEXT_FORM_FIELD(R.string.action_next_form_field),
+    PREVIOUS_FORM_FIELD(R.string.action_previous_form_field),
     VOICE_INPUT(R.string.action_voice_input),
     
     // Settings & Toggles

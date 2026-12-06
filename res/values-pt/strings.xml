@@ -112,6 +112,16 @@
     <string name="action_read_all">Ler todo o texto</string>
     <string name="action_space">Inserir espaço</string>
     <string name="action_newline">Inserir nova linha</string>
+    <string name="action_send_action">Enviar / Pesquisar</string>
+    <string name="action_next_form_field">Ir ao próximo campo do formulário</string>
+    <string name="action_previous_form_field">Ir ao campo anterior do formulário</string>
+    <string name="field_action_send">Enviar</string>
+    <string name="field_action_go">Ir</string>
+    <string name="field_action_search">Pesquisar</string>
+    <string name="field_action_done">Concluído</string>
+    <string name="field_action_next">Próximo campo</string>
+    <string name="field_action_previous">Campo anterior</string>
+    <string name="field_action_failed">O campo não aceitou a ação</string>
     <string name="action_voice_input">Entrada de voz</string>
     <string name="action_toggle_privacy">Alternar modo de privacidade</string>
     <string name="action_toggle_auto_caps">Alternar capitalização automática</string>
@@ -751,6 +761,9 @@
         <item>@string/action_read_all</item>
         <item>@string/action_space</item>
         <item>@string/action_newline</item>
+        <item>@string/action_send_action</item>
+        <item>@string/action_next_form_field</item>
+        <item>@string/action_previous_form_field</item>
         <item>@string/action_voice_input</item>
         <item>@string/action_toggle_privacy</item>
         <item>@string/action_toggle_auto_caps</item>
@@ -807,6 +820,9 @@
         <item>READ_ALL</item>
         <item>SPACE</item>
         <item>NEWLINE</item>
+        <item>SEND_ACTION</item>
+        <item>NEXT_FORM_FIELD</item>
+        <item>PREVIOUS_FORM_FIELD</item>
         <item>VOICE_INPUT</item>
         <item>TOGGLE_PRIVACY</item>
         <item>TOGGLE_AUTO_CAPS</item>
